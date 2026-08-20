@@ -471,7 +471,7 @@ class FairseqTransformerHub(GeneratorHubInterface):
             transformed_vectors = out_qv_pre_ln
             resultant = out_q_pre_ln
         else:
-            ln_std_coef = 1 / (out_q_pre_ln_th + eps_ln).std(-1).view(
+            ln_std_coef = 1 / (out_q_pre_ln_th + eps_ln).std(-1, unbiased=False).view(
                 1, -1, 1
             ).unsqueeze(
                 -1
